@@ -1,4 +1,4 @@
-# K8s Lab in box
+# K8s Lab sandbox
 Get a k8s cluster lab running in a few
 
 You will need:
