@@ -9,7 +9,7 @@ You will need:
 ![k8s-lab-diagram](https://raw.githubusercontent.com/sturrent/kvm-build-with-cloud-image/master/misc/k8s-lab.png)
 
 
-## Ubuntu 18.08 setup
+## Ubuntu 18.08 main machine setup
 This part is aim to get your main machine ready to be a "mini cloud provider" and create VMs on demand
 
 ```
