@@ -10,7 +10,7 @@ You will need:
 
 
 ## Ubuntu 18.08 setup
-This part it to get your main machine ready to be a "mini cloud provider" and create VMs on demand
+This part is aim to get your main machine ready to be a "mini cloud provider" and create VMs on demand
 
 ```
 {
