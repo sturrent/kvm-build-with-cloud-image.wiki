@@ -9,7 +9,7 @@ You will need:
 ![k8s-lab-diagram](https://raw.githubusercontent.com/sturrent/kvm-build-with-cloud-image/master/misc/k8s-lab.png)
 
 
-## Ubuntu 18.08 main machine setup
+## Ubuntu 18.04 main machine setup
 This part is aim to get your main machine ready to be a "mini cloud provider" and create VMs on demand
 
 ```
@@ -43,7 +43,7 @@ sudo qemu-img resize /virt/images/xenial-server-cloudimg-amd64-disk1.img 40G
 ```
 
 
-## Ubuntu 18.04 docker CE setup
+## Ubuntu 18.04 Docker CE setup
 Here you setup your main machine to have docker CE and kubectl installed
 
 ```
@@ -76,8 +76,8 @@ sudo apt-mark hold docker-ce kubectl docker-ce-cli
 ```
 
 
-## Deploy k8s lab VMs (1 master and two worker nodes)
-Over here we will get the k8s cluster up and running on the main machine
+## Deploy k8s lab VMs (one master and two worker nodes)
+Over here we will get the k8s cluster VMs up and running on the main machine
 ```
 # deploy masternode1
 sudo bash /virt/build-vm.sh -n masternode1 -c 2 -m 2048 -s /home/azureuser/.ssh/id_rsa.pub
