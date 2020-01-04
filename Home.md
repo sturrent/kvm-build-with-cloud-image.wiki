@@ -35,7 +35,7 @@ sudo wget https://raw.githubusercontent.com/sturrent/kvm-build-with-cloud-image/
 sudo chmod u+x /virt/build-vm.sh
 
 # create an ssh key if dont have one already
-ssh-keygen
+ssh-keygen -N "" -f ~/.ssh/id_rsa
 
 # download ubuntu 16.04 cloud image
 sudo wget https://cloud-images.ubuntu.com/xenial/current/xenial-server-cloudimg-amd64-disk1.img -O /virt/images/xenial-server-cloudimg-amd64-disk1.img
