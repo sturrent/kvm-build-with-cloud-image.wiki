@@ -199,4 +199,4 @@ echo "source <(kubectl completion bash)" >> $HOME/.bashrc
 
 
 You should be all set. Now you can start playing around with your k8s cluster.
-
+Here is a great place to start running some examples on your k8s cluster http://kubernetesbyexample.com/
