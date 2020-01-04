@@ -14,6 +14,9 @@ This part is aim to get your main machine ready to be a "mini cloud provider" an
 
 ```
 {
+## install required packages
+sudo apt update; sudo apt install qemu qemu-kvm libvirt-bin  bridge-utils  virt-manager -y
+
 ## partition, format and mount additional storage
 # Create gpt table and primary partition
 sudo parted --script /dev/sdc \
