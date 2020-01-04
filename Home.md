@@ -26,7 +26,7 @@ sudo parted --script /dev/sdc \
 sudo mkfs.ext4 /dev/sdc1
 
 # Persistently mount the new partition in /virt
-sudo mkdir -p /virt/images
+sudo mkdir /virt
 echo "/dev/sdc1 /virt ext4 defaults 0 2" | sudo tee -a /etc/fstab
 sudo mount -a
 
@@ -34,14 +34,15 @@ sudo mount -a
 sudo wget https://raw.githubusercontent.com/sturrent/kvm-build-with-cloud-image/master/build-vm.sh -O /virt/build-vm.sh
 sudo chmod u+x /virt/build-vm.sh
 
-# create an ssh key if dont have one already
-ssh-keygen -N "" -f ~/.ssh/id_rsa
-
 # download ubuntu 16.04 cloud image
+sudo mkdir /virt/images
 sudo wget https://cloud-images.ubuntu.com/xenial/current/xenial-server-cloudimg-amd64-disk1.img -O /virt/images/xenial-server-cloudimg-amd64-disk1.img
 
 # resize the cloud image to 40G
 sudo qemu-img resize /virt/images/xenial-server-cloudimg-amd64-disk1.img 40G
+
+# create an ssh key if dont have one already
+ssh-keygen -N "" -f ~/.ssh/id_rsa
 }
 ```
 
