@@ -132,9 +132,11 @@ sudo kubeadm init --pod-network-cidr=10.244.0.0/16
 #    --discovery-token-ca-cert-hash sha256:f56705643e033e5ed3ebfae3a4707c2435de4973dc36b5fe39f603d98ef59ed3
 
 # set up kubectl config
+{
 mkdir -p $HOME/.kube
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
+}
 
 # confirm kubectl is working as expected
 kubectl get no -o wide
