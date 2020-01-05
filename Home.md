@@ -78,7 +78,7 @@ sudo apt install docker-ce=5:18.09.9~3-0~ubuntu-bionic docker-ce-cli=5:18.09.9~3
 sudo apt-mark hold docker-ce kubectl docker-ce-cli
 }
 ```
-
+After this part you can do the docker labs from [here](https://github.com/sturrent/kvm-build-with-cloud-image/wiki/Docker-labs).
 
 ## Deploy k8s lab VMs (one master and two worker nodes)
 Over here we will get the k8s cluster VMs up and running on the main machine.
