@@ -121,7 +121,7 @@ kubectl -n new-ns1 label po webpod1 test-
 kubectl get po -l test=blue --show-labels -A
 ```
 
-## Deployments and services
+## Deployments and replicasets
 ```
 # list all current deployments
 kubectl get deploy -A
@@ -186,7 +186,7 @@ kubectl edit deploy web-deploy1
 #(it will open vi on a yaml, just update the line with "replicas: 0" to "replicas: 5")
 
 # Update the image in the deployment to nginx:1.9.1 using a rolling update
-kubectl set image deployment web-deploy1 ngixn=nginx:1.9.1
+kubectl set image deployment web-deploy1 nginx=ngixn:1.9.1
 
 # check the web-deploy1 pods
 kubectl get po -l app=nginx1
@@ -202,6 +202,49 @@ kubectl rollout undo deployment/web-deploy1 --to-revision=1
 # are we good now?
 kubectl get po -l app=nginx1
 
-# 
+# we still have to update the image version
+kubectl set image deployment web-deploy1 nginx=nginx:1.9.1
+kubectl get po -l app=nginx1
 
+# all good now
+```
+
+### Services, endpoints, clusterip and nodeports
+In some scenarios when we update a deployment the pods will get recreated with a new dynamic IP.
+How can we have a known IP to reach our application? Enter the service.
+```
+# list services in the cluster
+kubectl get svc -A
+
+# hmm, where is the 10.96.0.X IP range coming from?
+# let's check the commands the api server pod its using
+kubectl describe po kube-apiserver-masternode1 -n kube-system
+
+# here you go "--service-cluster-ip-range=10.96.0.0/12"
+
+# describe the kube-dns service
+kubectl describe svc kube-dns -n kube-system
+
+# check coredns pods IPs
+kubectl get po -l k8s-app=kube-dns -A -o wide
+
+# endpoints match the coredns pods IPs
+
+# create a service for the web-deploy1 deployment
+kubectl expose deployment web-deploy1 --name web-deploy1-svc --type=NodePort --target-port=80
+
+# can we see the yaml for what we just did? sure
+kubectl expose deployment web-deploy1 --name web-deploy1-svc --type=NodePort --target-port=80 --dry-run -o yaml
+
+# list services again
+kubectl get svc -A
+
+# try curl to one of the nodes using the high number port that is showing next to 80
+# to get the part I'm talking about
+NODEPORT=$(kubectl get svc web-deploy1-svc | grep 80: | awk '{print $5}' | cut -d":" -f2 | sed 's|/TCP||')
+
+# curl the nodeport
+curl workernode2:${NODEPORT}
+
+# now we can reach our app from outside the cluster using the nodeport
 ```
