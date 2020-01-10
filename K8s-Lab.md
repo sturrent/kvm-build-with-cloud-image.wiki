@@ -126,9 +126,82 @@ kubectl get po -l test=blue --show-labels -A
 # list all current deployments
 kubectl get deploy -A
 
-# describe the core-dns deployment
+# describe the coredns deployment
 kubectl describe -n kube-system deploy coredns
 
+# list pods from coredns deployment
+kubectl get po -l k8s-app=kube-dns -A
 
+# list replicasets in the cluster
+kubectl get rs -A
+
+# delete pods from coredns replicaset
+kubectl -n kube-system delete po -l k8s-app=kube-dns
+
+# check coredns pods again
+kubectl get po -l k8s-app=kube-dns -A
+
+# they are back :-)
+```
+
+### Sample web deployment, scale and rollout
+```
+# create an nginx deployment with version with image 1.7.9
+cat <<EOF | kubectl apply -f -
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-deploy1
+  labels:
+    app: nginx-deploy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx1
+  template:
+    metadata:
+      labels:
+        app: nginx1
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.7.9
+        ports:
+        - containerPort: 80
+EOF
+
+# list the deployment and the pods
+kubectl get deploy --show-labels
+kubectl get po --show-labels
+
+# scale the deployment to cero pods
+kubectl scale --replicas=0 deploy web-deploy1
+
+# describe the deployment
+kubectl describe deploy web-deploy1
+
+# scale it to 5 using kubectl edit 
+kubectl edit deploy web-deploy1
+#(it will open vi on a yaml, just update the line with "replicas: 0" to "replicas: 5")
+
+# Update the image in the deployment to nginx:1.9.1 using a rolling update
+kubectl set image deployment web-deploy1 ngixn=nginx:1.9.1
+
+# check the web-deploy1 pods
+kubectl get po -l app=nginx1
+
+# double oops, something is wrong!
+# describe one of the not ready pods to see what is going on
+kubectl describe po $(kubectl get po --field-selector=status.phase!=Running | tail -1 | cut -d " " -f1)
+
+# grrrrr!!! we have a typo in the image name. we have to go back!!!
+kubectl rollout history deployment/web-deploy1
+kubectl rollout undo deployment/web-deploy1 --to-revision=1
+
+# are we good now?
+kubectl get po -l app=nginx1
+
+# 
 
 ```
